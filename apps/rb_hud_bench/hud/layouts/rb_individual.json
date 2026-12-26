@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "name": "RB Individual / Sport",
+  "theme": "rb_lime",
+  "slots": [
+    {
+      "id": "1",
+      "where": "right oil",
+      "default": "oil"
+    },
+    {
+      "id": "2",
+      "where": "right coolant",
+      "default": "coolant"
+    }
+  ],
+  "_about": "OFFLINE BENCH ONLY. Supplementary transparent display; reserved stock region x120..350 y235..380, no speed duplicate. Actual X5 geometry and stock warning/ACC priority unverified.",
+  "widgets": [
+    {
+      "id": "individual_signature",
+      "type": "text",
+      "x": 365,
+      "y": 111,
+      "w": 300,
+      "h": 18,
+      "text": "RUSLAN BURNASHEV · INDIVIDUAL DESIGN",
+      "font": "rb_signature",
+      "color": "dim",
+      "align": "right",
+      "class": "overlay",
+      "z": 10
+    },
+    {
+      "id": "rpm_segments",
+      "type": "meter",
+      "x": 365,
+      "y": 135,
+      "w": 300,
+      "h": 13,
+      "signal": "rpm",
+      "min": 0,
+      "max": 5500,
+      "segments": 12,
+      "gap": 4,
+      "colors": [
+        "arc",
+        "arc",
+        "arc"
+      ],
+      "at": [
+        0.6,
+        0.9
+      ],
+      "trackColor": "track",
+      "class": "overlay",
+      "z": 10
+    },
+    {
+      "id": "rpm_caption",
+      "type": "text",
+      "x": 365,
+      "y": 151,
+      "w": 300,
+      "h": 17,
+      "text": "RPM",
+      "font": "rb_caption",
+      "color": "dim",
+      "align": "center",
+      "class": "overlay",
+      "z": 10
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "x": 365,
+      "y": 181,
+      "w": 300,
+      "h": 39,
+      "text": "{{gear}}",
+      "font": "rb_gear",
+      "color": "arc",
+      "align": "center",
+      "class": "overlay",
+      "z": 10
+    },
+    {
+      "id": "oil_label",
+      "type": "text",
+      "x": 365,
+      "y": 312,
+      "w": 144,
+      "h": 17,
+      "text": "{{slotHeadU:1}}",
+      "font": "rb_caption",
+      "color": "dim",
+      "align": "center",
+      "class": "overlay",
+      "z": 10
+    },
+    {
+      "id": "oil_value",
+      "type": "text",
+      "x": 365,
+      "y": 333,
+      "w": 144,
+      "h": 30,
+      "text": "{{slot:1}}{{slotSuffix:1}}",
+      "font": "rb_val",
+      "color": "fg",
+      "align": "center",
+      "class": "overlay",
+      "z": 10,
+      "slot": "1"
+    },
+    {
+      "id": "coolant_label",
+      "type": "text",
+      "x": 521,
+      "y": 312,
+      "w": 144,
+      "h": 17,
+      "text": "{{slotHeadU:2}}",
+      "font": "rb_caption",
+      "color": "dim",
+      "align": "center",
+      "class": "overlay",
+      "z": 10
+    },
+    {
+      "id": "coolant_value",
+      "type": "text",
+      "x": 521,
+      "y": 333,
+      "w": 144,
+      "h": 30,
+      "text": "{{slot:2}}{{slotSuffix:2}}",
+      "font": "rb_val",
+      "color": "fg",
+      "align": "center",
+      "class": "overlay",
+      "z": 10,
+      "slot": "2"
+    }
+  ]
+}
