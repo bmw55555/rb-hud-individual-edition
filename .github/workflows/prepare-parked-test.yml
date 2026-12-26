@@ -1,0 +1,41 @@
+name: Prepare parked-test source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-parked-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract verified source tree
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          archive = pathlib.Path('RB_HUD_015_PARKED_TEST_SOURCE.zip')
+          allowed = {'apps', 'shared', 'kit'}
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              for name in z.namelist():
+                  p = pathlib.PurePosixPath(name)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  if p.parts[0] in allowed or name in {'mgu-repo.json', 'LICENSE', 'README.md', '.gitignore'}:
+                      z.extract(name, '.')
+          spec = json.loads(pathlib.Path('apps/rb_hud_bench/app.json').read_text())
+          assert spec['version'] == '0.1.5' and spec['autostart'] is False
+          assert spec['config']['parkedTestOnly'] is True
+          assert not pathlib.Path('oap-sdk').exists()
+          settings = {s['key']: s['default'] for s in spec['settings']}
+          assert settings['hudLayout'] == 'off' and settings['autoStart'] is False and settings['demo'] == 'off'
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps shared kit mgu-repo.json LICENSE README.md .gitignore
+          if ! git diff --cached --quiet; then
+            git commit -m 'Expose HUD 0.1.5 parked-test source tree for Store build'
+            git push origin HEAD:main
+          fi
